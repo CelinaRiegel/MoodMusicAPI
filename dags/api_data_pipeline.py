@@ -1,3 +1,5 @@
+from urllib import response
+
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from datetime import datetime
@@ -5,8 +7,8 @@ import requests
 import json
 import os
 from google import genai
-from dotenv import load_dotenv
-load_dotenv()#run this globally somewhere?
+#from dotenv import load_dotenv
+#load_dotenv()#run this globally somewhere?
 
 from backend.queries import insert_weather, insert_music_profile
 
@@ -69,7 +71,11 @@ Erstelle auf Basis dieser Wetterdaten ein Musikprofil.
 Wetterdaten:
 {json.dumps(weather_data, ensure_ascii=False)}
 
-Gib NUR gueltiges JSON in genau diesem Format zurueck:
+Gib NUR gültiges JSON zurück.
+Keine Markdown-Codeblöcke.
+Kein zusätzlicher Text.
+
+Format:
 {{
   "playlist_name": "string",
   "genres": ["string"],
@@ -84,7 +90,22 @@ Gib NUR gueltiges JSON in genau diesem Format zurueck:
         contents=prompt,
     )
 
-    profile = _extract_json_response(response.text)
+    raw_text = response.text.strip()
+
+    print("RAW GEMINI RESPONSE:")
+    print(raw_text)
+
+    if "```" in raw_text:
+        raw_text = raw_text.replace("```json", "").replace("```", "").strip()
+
+    start = raw_text.find("{")
+    end = raw_text.rfind("}")
+
+    if start == -1 or end == -1:
+        raise ValueError(f"Kein JSON-Objekt gefunden. Antwort war:\n{raw_text}")
+
+    json_text = raw_text[start:end + 1]
+    profile = _extract_json_response(json_text)
     insert_music_profile(
         weather_data["city"],
         profile["playlist_name"],

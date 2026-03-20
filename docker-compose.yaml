@@ -15,7 +15,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   airflow-webserver:
-    image: apache/airflow:2.8.1
+    image: apache/airflow:2.8.1-python3.11
     container_name: airflow_webserver
     depends_on:
       - postgres
@@ -24,7 +24,7 @@ services:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__FERNET_KEY: ""
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
-      PYTHONPATH: "/opt/airflow"
+      PYTHONPATH: /opt/airflow
 
       OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
@@ -39,13 +39,14 @@ services:
     command: webserver
 
   airflow-scheduler:
-    image: apache/airflow:2.8.1
+    image: apache/airflow:2.8.1-python3.11
     container_name: airflow_scheduler
     depends_on:
       - airflow-webserver
     environment:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      PYTHONPATH: /opt/airflow
       OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       WEATHER_CITY: ${WEATHER_CITY:-Berlin}
