@@ -1,13 +1,13 @@
 from backend.db import get_connection
 
 
-def insert_crypto(price):
+def insert_weather(city, temp, weather, description, clouds, wind):
     conn = get_connection()
     cur = conn.cursor()
 
     cur.execute(
-        "INSERT INTO crypto (bitcoin_price) VALUES (%s)",
-        (price,)
+        "INSERT INTO weather (city, temp, weather, description, clouds, wind) VALUES (%s, %s, %s, %s, %s, %s)",
+        (city, temp, weather, description, clouds, wind)
     )
 
     conn.commit()
@@ -15,11 +15,11 @@ def insert_crypto(price):
     conn.close()
 
 
-def get_crypto_data():
+def get_weather_data():
     conn = get_connection()
     cur = conn.cursor()
 
-    cur.execute("SELECT * FROM crypto ORDER BY timestamp DESC")
+    cur.execute("SELECT * FROM weather ORDER BY timestamp DESC")
     rows = cur.fetchall()
 
     cur.close()
@@ -27,24 +27,25 @@ def get_crypto_data():
 
     return rows
 
-def insert_nasa_data(date, start_date, end_date, count, thumbs):
+def insert_music_profile(city, playlist_name, genres, search_terms, mood, energy):
     conn = get_connection()
     cur = conn.cursor()
 
     cur.execute(
-        "INSERT INTO nasa (date, start_date, end_date, count, thumbs) VALUES (%s, %s, %s, %s, %s)",
-        (date, start_date, end_date, count, thumbs)
+        "INSERT INTO music_profiles (city, playlist_name, genres, search_terms, mood, energy) VALUES (%s, %s, %s, %s, %s, %s)",
+        (city, playlist_name, genres, search_terms, mood, energy)
     )
 
     conn.commit()
     cur.close()
     conn.close()
 
-def get_nasa_data():
+
+def get_music_profile_data():
     conn = get_connection()
     cur = conn.cursor()
 
-    cur.execute("SELECT * FROM nasa ORDER BY date DESC")
+    cur.execute("SELECT * FROM music_profiles ORDER BY timestamp DESC")
     rows = cur.fetchall()
 
     cur.close()

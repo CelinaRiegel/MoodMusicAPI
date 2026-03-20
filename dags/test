@@ -1,5 +1,6 @@
 import requests
 import json
+import os
 
 def get_weather_data(city: str, api_key: str) -> dict:
     url = f"https://api.openweathermap.org/data/2.5/weather?lat=44.34&lon=10.99&appid={api_key}"
@@ -22,6 +23,8 @@ def get_weather_data(city: str, api_key: str) -> dict:
     }
 
 if __name__ == "__main__":
-    weather_api_key = "509e5560facdc360ef0c0c69364b6949"
+    weather_api_key = os.getenv("OPENWEATHER_API_KEY")
+    if not weather_api_key:
+        raise ValueError("OPENWEATHER_API_KEY is not set")
     weather_data = get_weather_data("Berlin", weather_api_key)
     print(json.dumps(weather_data, indent=2, ensure_ascii=False))
