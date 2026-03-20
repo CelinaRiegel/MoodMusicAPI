@@ -5,6 +5,8 @@ import requests
 import json
 import os
 from google import genai
+from dotenv import load_dotenv
+load_dotenv()#run this globally somewhere?
 
 from backend.queries import insert_weather, insert_music_profile
 
@@ -21,7 +23,7 @@ def _extract_json_response(raw_text: str) -> dict:
 
 def fetch_weather_and_store(**context):
     city = "Berlin"
-    weather_api_key = "fd930b7acf1d0794f92ac54c5f6a1605"
+    weather_api_key = os.getenv("OPENWEATHER_API_KEY")
     if not weather_api_key:
         raise ValueError("OPENWEATHER_API_KEY is not set")
 
@@ -52,7 +54,7 @@ def fetch_weather_and_store(**context):
 
 
 def fetch_music_profile_and_store(**context):
-    gemini_api_key = "AIzaSyCi7fGIwdKxRSTHT3WPX0kyk7T0laY7g1c"
+    gemini_api_key = os.getenv("GEMINI_API_KEY")
     if not gemini_api_key:
         raise ValueError("GEMINI_API_KEY is not set")
 

@@ -25,9 +25,10 @@ services:
       AIRFLOW__CORE__FERNET_KEY: ""
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       PYTHONPATH: "/opt/airflow"
-      #OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
-      #GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      #WEATHER_CITY: ${WEATHER_CITY:-Berlin}
+
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      WEATHER_CITY: ${WEATHER_CITY:-Berlin}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
@@ -45,9 +46,9 @@ services:
     environment:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
-      #OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
-      #GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      #WEATHER_CITY: ${WEATHER_CITY:-Berlin}
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      WEATHER_CITY: ${WEATHER_CITY:-Berlin}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
