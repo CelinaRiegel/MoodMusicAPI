@@ -1,10 +1,7 @@
-FROM python:3.11
+FROM apache/airflow:2.8.1-python3.11
 
-WORKDIR /app
+COPY requirements.txt /tmp/requirements.txt
 
-COPY ../requirements.txt .
-RUN pip install -r requirements.txt
-
-COPY . .
-
-CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+# Install as airflow user directly
+USER airflow
+RUN pip install --no-cache-dir -r /tmp/requirements.txt

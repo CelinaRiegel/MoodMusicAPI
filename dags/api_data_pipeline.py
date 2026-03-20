@@ -1,14 +1,19 @@
-from urllib import response
-
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from datetime import datetime
 import requests
 import json
 import os
+import sys
+from pathlib import Path
 from google import genai
 #from dotenv import load_dotenv
 #load_dotenv()#run this globally somewhere?
+
+# Ensure Airflow can import sibling package `backend` when DAG is parsed.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from backend.queries import insert_weather, insert_music_profile
 
