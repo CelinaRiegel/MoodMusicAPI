@@ -3,10 +3,6 @@
 Dieses Projekt sammelt Daten aus öffentlichen APIs mit Apache Airflow und visualisiert sie in einem Dashboard.
 
 
-OPENWEATHER_API_KEY = fd930b7acf1d0794f92ac54c5f6a1605
-GEMINI_API_KEY = AIzaSyCi7fGIwdKxRSTHT3WPX0kyk7T0laY7g1c
-WEATHER_CITY=Berlin
-YOUTUBE_API_KEY=AIzaSyApxO3tIGxVlfirNkrdEJ_P_VCwoBMYXXE
 ## Group members
 
 Jan Merz <br>
@@ -31,8 +27,17 @@ Work in Progress
 - Docker Compose Setup
 - Kubernetes Deployment
 
+## API Keys
+
+OPENWEATHER_API_KEY = fd930b7acf1d0794f92ac54c5f6a1605 <br>
+GEMINI_API_KEY = AIzaSyCi7fGIwdKxRSTHT3WPX0kyk7T0laY7g1c <br>
+WEATHER_CITY=Berlin <br>
+YOUTUBE_API_KEY=AIzaSyApxO3tIGxVlfirNkrdEJ_P_VCwoBMYXXE <br>
+
+
 ## Start
 
 ```bash
 docker compose up -d
+airflow users  create --role Admin --username admin --email admin --firstname admin --lastname admin --password admin
 
