@@ -16,7 +16,7 @@ Work in Progress
 
 - Gemini
 - OpenWeatherAPI
-- YouTubw
+- YouTube
 
 ## Komponenten
 
