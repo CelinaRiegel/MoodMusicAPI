@@ -141,7 +141,7 @@ def search_youtube(query: str, api_key: str, max_results: int = 5) -> dict:
 
 
 def fetch_youtube_and_store(**context):
-    youtube_api_key = "AIzaSyApxO3tIGxVlfirNkrdEJ_P_VCwoBMYXXE" #os.getenv("YOUTUBE_API_KEY")
+    youtube_api_key = os.getenv("YOUTUBE_API_KEY")
     if not youtube_api_key:
         raise ValueError("YOUTUBE_API_KEY is not set")
 
