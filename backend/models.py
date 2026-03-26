@@ -34,10 +34,15 @@ def create_tables():
     """)
 
     cur.execute("""
-    CREATE TABLE IF NOT EXISTS countries (
+    CREATE TABLE IF NOT EXISTS youtube_results (
         id SERIAL PRIMARY KEY,
-        name TEXT,
-        population BIGINT
+        city TEXT,
+        query TEXT,
+        title TEXT,
+        channel TEXT,
+        video_id TEXT,
+        url TEXT,
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     """)
 

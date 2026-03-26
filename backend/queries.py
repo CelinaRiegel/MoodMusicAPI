@@ -53,24 +53,25 @@ def get_music_profile_data():
 
     return rows
 
-def insert_country(name, population):
+def insert_youtube_result(city, query, title, channel, video_id, url):
     conn = get_connection()
     cur = conn.cursor()
 
     cur.execute(
-        "INSERT INTO countries (name, population) VALUES (%s, %s)",
-        (name, population)
+        "INSERT INTO youtube_results (city, query, title, channel, video_id, url) VALUES (%s, %s, %s, %s, %s, %s)",
+        (city, query, title, channel, video_id, url)
     )
 
     conn.commit()
     cur.close()
     conn.close()
 
-def get_country_data():
+
+def get_youtube_data():
     conn = get_connection()
     cur = conn.cursor()
 
-    cur.execute("SELECT * FROM countries")
+    cur.execute("SELECT * FROM youtube_results ORDER BY timestamp DESC")
     rows = cur.fetchall()
 
     cur.close()
