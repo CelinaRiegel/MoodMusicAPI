@@ -15,9 +15,9 @@ Work in Progress
 
 ## C4 Diagramme
 ### Context Diagramm
-![Context Diagramm](diagramms/context_diagram.png)
+![Context Diagramm](diagramms/System_Diagram.png)
 ### Container Diagramm
-![Container Diagramm](diagramms/container_diagram.png)
+![Container Diagramm](diagramms/Container_Diagram.png)
 
 ## APIs
 
