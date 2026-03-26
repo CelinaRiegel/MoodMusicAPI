@@ -16,7 +16,7 @@ Work in Progress
 
 - Gemini
 - OpenWeatherAPI
-- Spotify
+- YouTube
 
 ## Komponenten
 
