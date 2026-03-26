@@ -13,6 +13,12 @@ Jasmin Steidl <br>
 
 Work in Progress
 
+## C4 Diagramme
+### Context Diagramm
+![Context Diagramm](diagramms/context_diagram.png)
+### Container Diagramm
+![Container Diagramm](diagramms/container_diagram.png)
+
 ## APIs
 
 - Gemini
