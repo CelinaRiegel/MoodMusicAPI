@@ -6,31 +6,43 @@ def create_tables():
     cur = conn.cursor()
 
     cur.execute("""
-    CREATE TABLE IF NOT EXISTS crypto (
+    CREATE TABLE IF NOT EXISTS weather (
         id SERIAL PRIMARY KEY,
-        bitcoin_price FLOAT,
+        city TEXT,
+        temp FLOAT,
+        weather TEXT,
+        description TEXT,
+        clouds INT,
+        wind FLOAT,
         timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     """)
 
 
     cur.execute("""
-    CREATE TABLE IF NOT EXISTS nasa (
+    CREATE TABLE IF NOT EXISTS music_profiles (
         id SERIAL PRIMARY KEY,
-        date DATE,
-        start_date DATE,
-        end_date DATE,
-        count INT,
-        thumbs BOOLEAN
+        city TEXT,
+        playlist_name TEXT,
+        genres TEXT[],
+        search_terms TEXT[],
+        mood TEXT,
+        energy TEXT,
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   
     )
     """)
 
     cur.execute("""
-    CREATE TABLE IF NOT EXISTS countries (
+    CREATE TABLE IF NOT EXISTS youtube_results (
         id SERIAL PRIMARY KEY,
-        name TEXT,
-        population BIGINT
+        city TEXT,
+        query TEXT,
+        title TEXT,
+        channel TEXT,
+        video_id TEXT,
+        url TEXT,
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     """)
 

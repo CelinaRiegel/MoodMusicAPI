@@ -15,7 +15,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   airflow-webserver:
-    image: apache/airflow:2.8.1
+    build: ./dags
     container_name: airflow_webserver
     depends_on:
       - postgres
@@ -24,7 +24,10 @@ services:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__FERNET_KEY: ""
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
-      PYTHONPATH: "/opt/airflow"
+      PYTHONPATH: /opt/airflow
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      WEATHER_CITY: ${WEATHER_CITY:-Berlin}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
@@ -32,22 +35,26 @@ services:
       - ./backend:/opt/airflow/backend
     ports:
       - "8080:8080"
-    command: webserver
+    command: ["airflow", "webserver"]
 
   airflow-scheduler:
-    image: apache/airflow:2.8.1
+    build: ./dags
     container_name: airflow_scheduler
     depends_on:
       - airflow-webserver
     environment:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      PYTHONPATH: /opt/airflow
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      WEATHER_CITY: ${WEATHER_CITY:-Berlin}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - ./backend:/opt/airflow/backend
-    command: scheduler
+    command: ["airflow", "scheduler"]
 
   dashboard:
     build: ./dashboard
