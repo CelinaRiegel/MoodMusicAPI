@@ -1,7 +1,7 @@
-apache-airflow
-streamlit
 pandas
 requests
-psycopg2-binary
-pytest
 google-genai
+psycopg2-binary
+asyncpg
+
+pytest
