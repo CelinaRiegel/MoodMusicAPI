@@ -41,9 +41,19 @@ WEATHER_CITY=Berlin <br>
 YOUTUBE_API_KEY=AIzaSyApxO3tIGxVlfirNkrdEJ_P_VCwoBMYXXE <br>
 
 
-## Start
+## Start (UNIX)
 
+Vor der ersten Initialisierung muss Zeile 38 im docker-compose.yaml angepasst werden zu  command: ["airflow", "db", "init"]. <br>
+Dann docker starten mit folgendem Befehl: 
 ```bash
 docker compose up -d
+```
+Anschließend muss docker neu gestartet werden und folgender Befehl ausgeführt werden zum Anlegen eines airflow Profils: 
+
+```bash
+docker compose restart
 airflow users  create --role Admin --username admin --email admin --firstname admin --lastname admin --password admin
+```
+
+
 
