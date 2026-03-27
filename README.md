@@ -1,6 +1,6 @@
 # Global Data Dashboard
 
-Dieses Projekt sammelt Daten aus öffentlichen APIs mit Apache Airflow und visualisiert sie in einem Dashboard.
+Dieses Projekt sammelt Daten aus oeffentlichen APIs mit Apache Airflow und visualisiert sie in einem Dashboard.
 
 ## Group members
 
@@ -30,4 +30,33 @@ Work in Progress
 
 ```bash
 docker compose up -d
+```
 
+On first startup, an Airflow admin user is created automatically.
+
+Default login:
+
+- Username: `airflow`
+- Password: `airflow`
+
+To use custom credentials, set environment variables before starting:
+
+```bash
+export AIRFLOW_ADMIN_USERNAME=myadmin
+export AIRFLOW_ADMIN_PASSWORD=change-me
+export AIRFLOW_ADMIN_FIRSTNAME=My
+export AIRFLOW_ADMIN_LASTNAME=Admin
+export AIRFLOW_ADMIN_EMAIL=myadmin@example.com
+
+docker compose up -d
+```
+
+Required API keys for the DAG:
+
+```bash
+export OPENWEATHER_API_KEY=your_openweather_key
+export GEMINI_API_KEY=your_gemini_key
+export YOUTUBE_API_KEY=your_youtube_key
+
+docker compose up -d
+```

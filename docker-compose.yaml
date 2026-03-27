@@ -24,9 +24,15 @@ services:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__FERNET_KEY: ""
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME:-airflow}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-airflow}
+      AIRFLOW_ADMIN_FIRSTNAME: ${AIRFLOW_ADMIN_FIRSTNAME:-Airflow}
+      AIRFLOW_ADMIN_LASTNAME: ${AIRFLOW_ADMIN_LASTNAME:-Admin}
+      AIRFLOW_ADMIN_EMAIL: ${AIRFLOW_ADMIN_EMAIL:-admin@example.com}
       PYTHONPATH: /opt/airflow
       OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
       WEATHER_CITY: ${WEATHER_CITY:-Berlin}
     volumes:
       - ./dags:/opt/airflow/dags
@@ -35,7 +41,7 @@ services:
       - ./backend:/opt/airflow/backend
     ports:
       - "8080:8080"
-    command: ["airflow", "webserver"]
+    command: ["webserver"]
 
   airflow-scheduler:
     build: ./dags
@@ -48,13 +54,14 @@ services:
       PYTHONPATH: /opt/airflow
       OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
       WEATHER_CITY: ${WEATHER_CITY:-Berlin}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - ./backend:/opt/airflow/backend
-    command: ["airflow", "scheduler"]
+    command: ["scheduler"]
 
   dashboard:
     build: ./dashboard
