@@ -1,0 +1,13 @@
+[2026-03-26T16:46:01.005+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: api_pipeline.weather manual__2026-03-26T16:45:59.512140+00:00 [queued]>
+[2026-03-26T16:46:01.007+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: api_pipeline.weather manual__2026-03-26T16:45:59.512140+00:00 [queued]>
+[2026-03-26T16:46:01.007+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2026-03-26T16:46:01.012+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): weather> on 2026-03-26 16:45:59.512140+00:00
+[2026-03-26T16:46:01.013+0000] {standard_task_runner.py:60} INFO - Started process 175 to run task
+[2026-03-26T16:46:01.015+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'api_pipeline', 'weather', 'manual__2026-03-26T16:45:59.512140+00:00', '--job-id', '45', '--raw', '--subdir', 'DAGS_FOLDER/api_data_pipeline.py', '--cfg-path', '/tmp/tmpaku4gyff']
+[2026-03-26T16:46:01.016+0000] {standard_task_runner.py:88} INFO - Job 45: Subtask weather
+[2026-03-26T16:46:01.036+0000] {task_command.py:423} INFO - Running <TaskInstance: api_pipeline.weather manual__2026-03-26T16:45:59.512140+00:00 [running]> on host c89c58d256ad
+[2026-03-26T16:46:01.073+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='api_pipeline' AIRFLOW_CTX_TASK_ID='weather' AIRFLOW_CTX_EXECUTION_DATE='2026-03-26T16:45:59.512140+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-26T16:45:59.512140+00:00'
+[2026-03-26T16:46:01.148+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-03-26T16:46:01.152+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=api_pipeline, task_id=weather, execution_date=20260326T164559, start_date=20260326T164601, end_date=20260326T164601
+[2026-03-26T16:46:01.197+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-03-26T16:46:01.209+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check
