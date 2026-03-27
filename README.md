@@ -48,7 +48,7 @@ Dann docker starten mit folgendem Befehl:
 ```bash
 docker compose up -d
 ```
-Anschließend muss docker neu gestartet werden und folgender Befehl ausgeführt werden zum Anlegen eines airflow Profils: 
+Anschließend muss die Zeile zurück geändert werden und docker neu gestartet werden und folgender Befehl ausgeführt werden zum Anlegen eines airflow Profils: 
 
 ```bash
 docker compose restart
