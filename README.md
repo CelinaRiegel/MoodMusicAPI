@@ -33,6 +33,7 @@ Work in Progress
 - Kubernetes Deployment
 
 ## Start
+The Project has *only* been tested on Unix Systems
 
 ```bash
 docker compose up -d
