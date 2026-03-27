@@ -36,8 +36,8 @@ On first startup, an Airflow admin user is created automatically.
 
 Default login:
 
-- Username: `airflow`
-- Password: `airflow`
+- Username: `admin`
+- Password: `admin`
 
 To use custom credentials, set environment variables before starting:
 

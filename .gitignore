@@ -1,1 +1,5 @@
 .env
+logs/
+backend/__pycache__/
+dags/__pycache__/
+logs/
