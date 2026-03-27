@@ -5,3 +5,4 @@ requests
 google-genai
 psycopg2-binary
 pytest
+google-genai
