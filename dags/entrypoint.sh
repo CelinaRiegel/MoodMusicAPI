@@ -5,6 +5,7 @@ airflow db init
 
 echo "Creating admin user..."
 airflow users create \
+    --role Admin \
     --username admin \
     --firstname FIRST_NAME \
     --lastname LAST_NAME \
