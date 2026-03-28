@@ -1,6 +1,56 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: airflow-webserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: airflow-webserver
+  template:
+    metadata:
+      labels:
+        app: airflow-webserver
+    spec:
+      containers:
+      - name: airflow-webserver
+        image: ghcr.io/dhbw-lecture-containerization/moodmusic:airflow
+        ports:
+        - containerPort: 8080
+        env:
+        - name: AIRFLOW__CORE__EXECUTOR
+          value: "LocalExecutor"
+        - name: AIRFLOW__DATABASE__SQL_ALCHEMY_CONN
+          value: "postgresql+psycopg2://airflow:airflow@postgres/airflow"
+        - name: AIRFLOW__CORE__LOAD_EXAMPLES
+          value: "false"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: airflow-scheduler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: airflow-scheduler
+  template:
+    metadata:
+      labels:
+        app: airflow-scheduler
+    spec:
+      containers:
+      - name: airflow-scheduler
+        image: ghcr.io/dhbw-lecture-containerization/moodmusic:airflow
+        env:
+        - name: AIRFLOW__CORE__EXECUTOR
+          value: "LocalExecutor"
+        - name: AIRFLOW__DATABASE__SQL_ALCHEMY_CONN
+          value: "postgresql+psycopg2://airflow:airflow@postgres/airflow"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
   name: dashboard
 spec:
   replicas: 1
@@ -14,6 +64,6 @@ spec:
     spec:
       containers:
       - name: dashboard
-        image: ghcr.io/your-org/dashboard:latest
+        image: ghcr.io/dhbw-lecture-containerization/moodmusic:dashboard
         ports:
         - containerPort: 8501
