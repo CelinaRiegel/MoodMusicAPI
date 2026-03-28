@@ -186,7 +186,7 @@ def fetch_youtube_and_store(**context):
 with DAG(
     dag_id="api_pipeline",
     start_date=datetime(2024,1,1),
-    schedule_interval="@daily",
+    schedule_interval="@hourly",
     catchup=False
 ) as dag:
 
