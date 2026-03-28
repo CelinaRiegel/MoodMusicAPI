@@ -12,6 +12,9 @@ Jasmin Steidl <br>
 
 Bereit zur Bewertung
 
+## Branch to grade
+**main**
+
 ## C4 Diagramme
 ### Context Diagramm
 ![Context Diagramm](diagramms/System_Diagram.png)
@@ -69,3 +72,32 @@ export YOUTUBE_API_KEY=your_youtube_key
 
 docker compose up -d
 ```
+
+## Devcontainer Konfiguration
+
+Die Konfiguration erfolgt über die `Dockerfile`-Dateien im Repository sowie das `docker-compose.yaml` für die lokale Entwicklung.
+
+## Kubernetes Deployment Manifest
+
+Das Projekt kann auf Kubernetes-Clustern bereitgestellt werden. Die Deployment-Manifeste befinden sich im [k8s/](k8s/) Verzeichnis:
+
+- [Deployment-Manifest](k8s/deployment.yaml) - Definiert die Airflow WebServer, Scheduler und Dashboard Deployments
+- [Service-Manifest](k8s/service.yaml) - Definiert die Services für den externen Zugriff
+
+## Image Liste
+
+- **Airflow Image**: `ghcr.io/dhbw-lecture-containerization/moodmusic:airflow`
+  - Enthält Apache Airflow mit allen DAGs und der Datenpipeline
+  - [Dockerfile](dags/Dockerfile)
+
+- **Dashboard Image**: `ghcr.io/dhbw-lecture-containerization/moodmusic:dashboard`
+  - Enthält die Streamlit Dashboard Anwendung zur Datenvisualisierung
+  - [Dockerfile](dashboard/Dockerfile)
+
+## Tests
+
+- **Gemini API Test**: [test_gemini_api.py](tests/test_gemini_api.py)
+  - Testet die Integration mit der Gemini API
+
+- **Weather API Test**: [test_weather_api.py](tests/test_weather_api.py)
+  - Testet die Integration mit der OpenWeather API
