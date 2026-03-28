@@ -43,7 +43,7 @@ docker compose up -d
 ```
 
 On first startup, an Airflow admin user is created automatically.
-Since AirFlow is set to only trigger updates daily at 0:00 you may want to trigger the api pipeline manually in AirFlow.
+Since AirFlow is set to only trigger updates hourly you may want to trigger the api pipeline manually in AirFlow.
 The AirFlow dag can be reached on port 8080 and the Dashboard on port 8051
 
 Default login:
