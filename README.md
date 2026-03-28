@@ -10,7 +10,7 @@ Jasmin Steidl <br>
 
 ## Status
 
-Work in Progress
+Bereit zur Bewertung
 
 ## C4 Diagramme
 ### Context Diagramm
@@ -40,11 +40,13 @@ docker compose up -d
 ```
 
 On first startup, an Airflow admin user is created automatically.
+Since AirFlow is set to only trigger updates daily at 0:00 you may want to trigger the api pipeline manually in AirFlow.
+The AirFlow dag can be reached on port 8080 and the Dashboard on port 8051
 
 Default login:
 
-- Username: `admin`
-- Password: `admin`
+- Username: `airflow`
+- Password: `airflow`
 
 To use custom credentials, set environment variables before starting:
 
