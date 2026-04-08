@@ -15,18 +15,18 @@
 
 - Nutze bei der Entwicklung Devcontainer und füge die Konfiguration der Abgabe hinzu. (10)
 
-8 Punkte
-(- 2 Punkte weil nicht direkt der Container der auch deployed wird als devcontainer getsartet wird. Je einer für dashboard und airflow. Daher müssen pakete an verschiedenen Orten gepflegt und nachinstalliert werden.)
+9 Punkte
+(- 1 Punkte weil nicht direkt der Container der auch deployed wird als devcontainer getsartet wird.  Daher müssen pakete an verschiedenen Orten gepflegt und nachinstalliert werden.)
 
 - Schreibe eine docker compose Datei um die Lösung lokal zu starten. (5)
 
 5 Punkte
 
 - Schreibe ein Kubernetes Deployment manifest um das Projekt zu deployen.(10)
-    - pull secret fehlt -2 
+    - pull secret fehlt -1 
     - db fehlt -3 
 
-5 Punkte
+6 Punkte
 
 - Schreibe Tests für mindestens 2 Funktionen und automatisiere die Tests in github actions oder gitlab pipelines.(5)
 
@@ -43,4 +43,4 @@
 
 Vielleicht is es das Wetter aber 5 Punkte ;)
 
-==> 67/75
+==> 69/75
