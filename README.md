@@ -76,6 +76,8 @@ The project can be deployed on Kubernetes clusters. The deployment manifests are
 - **Airflow Image**: `ghcr.io/dhbw-lecture-containerization/moodmusic:airflow`
   - Contains Apache Airflow with all DAGs and the data pipeline
   - [Dockerfile](dags/Dockerfile)
+  - **Example Image**: 
+![Airflow Dash](Aiflow.png)
 
 - **Dashboard Image**: `ghcr.io/dhbw-lecture-containerization/moodmusic:dashboard`
   - Contains the Streamlit dashboard application for data visualization
