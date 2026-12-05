@@ -82,6 +82,9 @@ The project can be deployed on Kubernetes clusters. The deployment manifests are
 - **Dashboard Image**: `ghcr.io/dhbw-lecture-containerization/moodmusic:dashboard`
   - Contains the Streamlit dashboard application for data visualization
   - [Dockerfile](dashboard/Dockerfile)
+  - **Example Image**: 
+![moodApp Dash](moodApp.png)
+
 
 ## Tests
 
