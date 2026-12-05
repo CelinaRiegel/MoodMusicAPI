@@ -2,7 +2,7 @@
 
 This project collects data from public APIs using Apache Airflow and visualises them on a dashboard.
 
-## C4 Diagramme
+## C4 Diagramms
 ### Context Diagramm
 ![Context Diagramm](diagramms/System_Diagram.png)
 ### Container Diagramm
@@ -14,10 +14,10 @@ This project collects data from public APIs using Apache Airflow and visualises 
 - OpenWeatherAPI
 - YouTube
 
-## Komponenten
+## Components
 
 - Airflow Data Pipeline
-- PostgreSQL Datenbank
+- PostgreSQL Data Base
 - Streamlit Dashboard
 - Docker Compose Setup
 - Kubernetes Deployment
