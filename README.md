@@ -96,3 +96,5 @@ The project can be deployed on Kubernetes clusters. The deployment manifests are
 
 - **Weather API Test**: [test_weather_api.py](tests/test_weather_api.py)
   - Testet die Integration mit der OpenWeather API
+ 
+
