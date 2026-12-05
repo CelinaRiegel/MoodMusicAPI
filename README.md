@@ -2,9 +2,6 @@
 
 This project collects data from public APIs using Apache Airflow and visualises them on a dashboard.
 
-## Branch to grade
-**main**
-
 ## C4 Diagramme
 ### Context Diagramm
 ![Context Diagramm](diagramms/System_Diagram.png)
