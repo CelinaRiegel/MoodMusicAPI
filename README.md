@@ -1,16 +1,6 @@
 # Global Data Dashboard
 
-Dieses Projekt sammelt Daten aus oeffentlichen APIs mit Apache Airflow und visualisiert sie in einem Dashboard.
-
-## Group members
-
-Jan Merz <br>
-Celina Riegel <br>
-Jasmin Steidl <br>
-
-## Status
-
-Bereit zur Bewertung
+This project collects data from public APIs using Apache Airflow and visualises them on a dashboard.
 
 ## Branch to grade
 **main**
@@ -73,26 +63,34 @@ export YOUTUBE_API_KEY=your_youtube_key
 docker compose up -d
 ```
 
-## Devcontainer Konfiguration
+## Devcontainer Configuration
 
-Die Konfiguration erfolgt über die `Dockerfile`-Dateien im Repository sowie das `docker-compose.yaml` für die lokale Entwicklung.
+The configuration is handled through the `Dockerfile` files in the repository and the `docker-compose.yaml` for local development.
 
 ## Kubernetes Deployment Manifest
 
-Das Projekt kann auf Kubernetes-Clustern bereitgestellt werden. Die Deployment-Manifeste befinden sich im [k8s/](k8s/) Verzeichnis:
+The project can be deployed on Kubernetes clusters. The deployment manifests are located in the [k8s/](k8s/) directory:
 
-- [Deployment-Manifest](k8s/deployment.yaml) - Definiert die Airflow WebServer, Scheduler und Dashboard Deployments
-- [Service-Manifest](k8s/service.yaml) - Definiert die Services für den externen Zugriff
+- [Deployment manifest](k8s/deployment.yaml) - Defines the Airflow WebServer, Scheduler, and Dashboard deployments
+- [Service manifest](k8s/service.yaml) - Defines the services for external access
 
-## Image Liste
+## Image List
 
 - **Airflow Image**: `ghcr.io/dhbw-lecture-containerization/moodmusic:airflow`
-  - Enthält Apache Airflow mit allen DAGs und der Datenpipeline
+  - Contains Apache Airflow with all DAGs and the data pipeline
   - [Dockerfile](dags/Dockerfile)
 
 - **Dashboard Image**: `ghcr.io/dhbw-lecture-containerization/moodmusic:dashboard`
-  - Enthält die Streamlit Dashboard Anwendung zur Datenvisualisierung
+  - Contains the Streamlit dashboard application for data visualization
   - [Dockerfile](dashboard/Dockerfile)
+
+## Tests
+
+- **Gemini API Test**: [test_gemini_api.py](tests/test_gemini_api.py)
+  - Tests the integration with the Gemini API
+
+- **Weather API Test**: [test_weather_api.py](tests/test_weather_api.py)
+  - Tests the integration with the OpenWeather API
 
 ## Tests
 
